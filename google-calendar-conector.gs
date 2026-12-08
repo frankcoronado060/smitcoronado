@@ -3,8 +3,9 @@
  * Se pega en script.google.com y se publica como "Aplicación web".
  *
  * - GET  ?accion=ocupadas  -> devuelve las horas ocupadas de tu calendario (próximos 70 días)
- * - POST (JSON)            -> crea la cita en tu calendario con recordatorios,
- *                             invita a la persona a su correo y te manda un correo de aviso.
+ * - POST (JSON)            -> crea la cita con enlace de Google Meet y recordatorios,
+ *                             invita a la persona y les manda el enlace de Meet a los dos.
+ *   Requiere: Servicios > Google Calendar API (identificador "Calendar") activado.
  */
 
 const DURACION = 30;                       // minutos
@@ -73,22 +74,53 @@ function doPost(e) {
       (tema ? 'Quiere hablar de: ' + tema + '\n' : '') +
       '\nEscríbele: https://wa.me/' + whatsapp.replace(/\D/g, '');
 
-    const ev = cal.createEvent('Reunión con ' + nombre + ' (marca personal)', inicio, fin, {
+    // Crea el evento con videollamada de Google Meet (servicio avanzado "Calendar" activado).
+    // sendUpdates:'all' hace que a la persona le llegue la invitación con el enlace de Meet.
+    const evento = Calendar.Events.insert({
+      summary: 'Reunión con ' + nombre + ' y Smit Coronado (marca personal)',
       description: detalle,
-      guests: correo,
-      sendInvites: true
-    });
-    ev.removeAllReminders();
-    RECORDATORIOS_MIN.forEach(function (m) { ev.addPopupReminder(m); });
-    ev.addEmailReminder(60);
+      start: { dateTime: inicio.toISOString(), timeZone: ZONA },
+      end: { dateTime: fin.toISOString(), timeZone: ZONA },
+      attendees: [{ email: correo, displayName: nombre }],
+      reminders: {
+        useDefault: false,
+        overrides: RECORDATORIOS_MIN.map(function (m) { return { method: 'popup', minutes: m }; })
+          .concat([{ method: 'email', minutes: 60 }])
+      },
+      conferenceData: {
+        createRequest: { requestId: Utilities.getUuid(), conferenceSolutionKey: { type: 'hangoutsMeet' } }
+      }
+    }, 'primary', { conferenceDataVersion: 1, sendUpdates: 'all' });
+
+    let meet = evento.hangoutLink || '';
+    for (let i = 0; !meet && i < 4; i++) {      // a veces Meet tarda unos segundos en quedar listo
+      Utilities.sleep(1500);
+      meet = Calendar.Events.get('primary', evento.id).hangoutLink || '';
+    }
 
     const cuando = Utilities.formatDate(inicio, ZONA, "EEEE d 'de' MMMM, h:mm a");
+    const lineaMeet = meet ? 'Enlace de Google Meet: ' + meet + '\n\n' : '';
+
+    // Correo para ti
     MailApp.sendEmail(
       Session.getEffectiveUser().getEmail(),
       'Nueva reunión agendada: ' + nombre + ' (' + cuando + ')',
-      'Tienes una nueva reunión.\n\nCuándo: ' + cuando + ' (hora de Colombia)\n\n' + detalle
+      'Tienes una nueva reunión.\n\nCuándo: ' + cuando + ' (hora de Colombia)\n' + lineaMeet + detalle
     );
-    return json({ ok: true });
+    // Correo para la persona que agendó
+    MailApp.sendEmail(
+      correo,
+      'Tu reunión con Smit Coronado: ' + cuando,
+      'Hola ' + nombre + ',\n\n' +
+      'Tu reunión quedó agendada.\n\n' +
+      'Cuándo: ' + cuando + ' (hora de Colombia), 30 minutos.\n' +
+      lineaMeet +
+      'Ese día solo entra al enlace a la hora de la reunión. También te llegó la invitación de Google Calendar.\n\n' +
+      'Si no puedes asistir, escríbeme por WhatsApp: https://wa.me/573337668382\n\n' +
+      'Smit Coronado\nMarca personal para expertos',
+      { name: 'Smit Coronado' }
+    );
+    return json({ ok: true, meet: meet });
   } finally {
     lock.releaseLock();
   }
@@ -101,4 +133,5 @@ function json(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
 function probarPermisos() {
   Logger.log(CalendarApp.getDefaultCalendar().getName());
   Logger.log(Session.getEffectiveUser().getEmail());
+  Logger.log(Calendar.Calendars.get('primary').summary);
 }
