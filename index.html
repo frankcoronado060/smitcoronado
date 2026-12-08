@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smit Coronado | Marca personal para expertos</title>
+<meta name="claude:search" content="Sitio web personal de un estratega de marca personal para profesionales. Presenta quién es, sus redes, sus servicios y un caso real, y en el centro tiene un calendario para agendar una reunión virtual que se confirma sola. Parecido a una página de reservas tipo Calendly unida a una web personal.">
+<meta name="description" content="Smit Coronado, marca personal para expertos. Te llevo de desconocido a referente: guiones, cámara y contenido. Agenda una reunión virtual.">
+<meta property="og:title" content="Smit Coronado | Marca personal para expertos">
+<meta property="og:description" content="Te llevo de desconocido a referente. Agenda una reunión virtual conmigo.">
+<meta property="og:image" content="foto.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2a3cf0">
+<link rel="icon" href="foto.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal, cercano y profesional: una tarjeta de presentación que se abre en una agenda
+   IDEA una agenda de papel impresa: hoja blanca, líneas finas, tinta negra y un sello cobalto en el día elegido
+   PICTURE el calendario vivo con sus horas, al centro de la página sobre una banda cobalto
+   COLOUR blanco, tinta #111, cobalto #2a3cf0 dominante en la banda, piedra #efece7 para paneles
+   TYPE Schibsted Grotesk 800 para títulos + Schibsted Grotesk 400/500 para texto
+   LAYOUT barra, quién soy y redes; servicios; al centro la agenda; caso, llamada, preguntas y contacto; en el celular todo en una columna */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1013);--ink:light-dark(#111111,#f1f0ed);--mute:light-dark(#5b5b5b,#a9a8a3);--line:light-dark(#e2dfd8,#2a2b30);--panel:light-dark(#efece7,#1a1b20);--card:light-dark(#ffffff,#16171b);--co:#2a3cf0;--co2:light-dark(#1d2bc4,#6f7cff);--on:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,64px)}
+h2{font-size:clamp(28px,3.4vw,42px)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--co2);outline-offset:2px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:60ch}
+
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;align-items:center;gap:16px;justify-content:space-between}
+.brand{font-weight:800;text-decoration:none;font-size:18px;letter-spacing:-.02em;white-space:nowrap}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:500;font-size:15px}
+.links a:hover{background:var(--panel)}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--co);color:var(--on);font-weight:700;text-decoration:none;white-space:nowrap}
+.cta:hover{background:#1d2bc4}
+.cta.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.cta.alt:hover{background:var(--panel)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .who p.lead{margin-top:18px}
+.hero .name{font-size:19px;font-weight:700;margin-bottom:14px;color:var(--co2)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pic{position:relative;justify-self:center;width:min(100%,400px)}
+.pic img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;display:block;border:10px solid var(--co)}
+.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.soc a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;background:var(--card)}
+.soc a:hover{border-color:var(--ink)}
+.soc svg{width:22px;height:22px;flex:none}
+
+.serv{background:var(--panel)}
+.shead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:28px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:10px}
+.card p{color:var(--mute)}
+.card ul{margin:4px 0 0;padding-left:20px;color:var(--mute)}
+.card li{margin:3px 0}
+.card .tag{align-self:flex-start;font-size:13px;font-weight:700;color:var(--co2);background:color-mix(in srgb,var(--co) 10%,transparent);border-radius:999px;padding:4px 12px}
+.card.main{border:2px solid var(--co)}
+
+.book{background:var(--co);color:var(--on)}
+.bookhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:24px}
+.bookhead p{max-width:52ch;opacity:.92;margin-top:10px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.meta span{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500;white-space:nowrap}
+.sheet{background:var(--card);color:var(--ink);border-radius:20px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) minmax(0,1fr)}
+.col{padding:clamp(18px,2.4vw,28px)}
+.col+.col{border-left:1px solid var(--line)}
+.lab{font-size:14px;font-weight:700;color:var(--mute);margin-bottom:12px}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.mhead strong{font-size:20px}
+.nav{display:flex;gap:6px}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px}
+.nav button:disabled{opacity:.3;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.grid .dw{font-size:13px;color:var(--mute);font-weight:500;padding:4px 0}
+.grid button{aspect-ratio:1;min-height:40px;border:0;border-radius:50%;background:transparent;color:var(--ink);font-weight:500;font-size:16px;position:relative}
+.grid button.ok{background:color-mix(in srgb,var(--co) 10%,transparent);color:var(--co2);font-weight:700}
+.grid button.ok:hover{background:color-mix(in srgb,var(--co) 20%,transparent)}
+.grid button:disabled{color:var(--mute);opacity:.45;cursor:default}
+.grid button.sel{background:var(--co);color:var(--on)}
+.grid button.hoy::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor}
+.slots{display:grid;gap:8px;max-height:420px;overflow:auto;padding-right:4px}
+.slots button{min-height:46px;border:1.5px solid var(--co2);border-radius:12px;background:transparent;color:var(--co2);font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.slots button:hover{background:color-mix(in srgb,var(--co) 10%,transparent)}
+.slots button.sel{background:var(--co);border-color:var(--co);color:var(--on)}
+.slots button:disabled{border-color:var(--line);color:var(--mute);text-decoration:line-through;cursor:default;background:transparent}
+.empty{color:var(--mute);font-size:15px;padding:12px 0}
+.day{font-weight:700;font-size:17px;margin-bottom:12px}
+.day::first-letter{text-transform:uppercase}
+form{display:grid;gap:12px}
+label{display:grid;gap:5px;font-size:14px;font-weight:500}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
+input:focus,textarea:focus{border-color:var(--co2);outline:2px solid color-mix(in srgb,var(--co) 30%,transparent)}
+textarea{min-height:76px;resize:vertical}
+.pick{background:var(--panel);border-radius:12px;padding:10px 12px;font-size:15px}
+.pick b{white-space:nowrap}
+.go{min-height:50px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;font-size:16px}
+.go:disabled{opacity:.35;cursor:default}
+.err{color:#d2352a;font-size:14px;min-height:1em}
+.done{display:none;padding:clamp(22px,3vw,36px);gap:16px}
+.done.on{display:grid;grid-template-columns:minmax(0,1fr)}
+.done .big{font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.acts a,.acts button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px}
+.wa{background:#1f9d55;color:#fff}
+.gc{border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.ghost{border:0;background:transparent;color:var(--mute);text-decoration:underline !important}
+.note{font-size:14px;opacity:.9;margin-top:16px}
+
+.caso{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.rename{background:var(--panel);border-radius:20px;padding:clamp(24px,3vw,40px);display:grid;gap:14px;text-align:center}
+.rename .old{font-size:clamp(22px,2.6vw,30px);font-weight:700;color:var(--mute);text-decoration:line-through;text-decoration-thickness:2px}
+.rename .arrow{font-size:28px;color:var(--co2);font-weight:800;line-height:1}
+.rename .new{font-size:clamp(32px,4.4vw,52px);font-weight:800;letter-spacing:-.03em;color:var(--co2);line-height:1}
+.facts{display:grid;gap:14px;margin-top:20px}
+.facts div{border-top:1px solid var(--line);padding-top:12px}
+.facts b{display:block;font-size:22px;letter-spacing:-.01em}
+.facts span{color:var(--mute)}
+
+.how{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(24px,4vw,56px)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.steps div{border-top:2px solid var(--ink);padding-top:14px}
+.steps p{color:var(--mute);margin-top:8px}
+.steps b{display:block;font-size:40px;line-height:1;color:var(--co2);margin-bottom:10px;font-weight:800}
+
+.faq{background:var(--panel)}
+.faqgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(24px,4vw,56px)}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--co2)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);padding-bottom:16px;max-width:65ch}
+
+.contact{background:var(--ink);color:var(--bg)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.contact p{opacity:.8;margin-top:12px;max-width:50ch}
+.contact .soc a{background:transparent;border-color:color-mix(in srgb,var(--bg) 30%,transparent);color:var(--bg)}
+.contact .soc a:hover{border-color:var(--bg)}
+.contact .btns{margin-top:0;justify-content:flex-end}
+.contact .cta.alt{color:var(--bg);border-color:var(--bg)}
+.contact .cta.alt:hover{background:rgba(255,255,255,.1)}
+footer{padding:20px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+@media(max-width:1000px){.sheet{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.col.f{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.links{display:none}.hero,.caso,.how,.faqgrid,.contact .wrap{grid-template-columns:minmax(0,1fr)}.pic{order:-1;width:min(60%,260px);justify-self:start}.steps{grid-template-columns:minmax(0,1fr)}.contact .btns{justify-content:flex-start}}
+@media(max-width:600px){.sheet{grid-template-columns:minmax(0,1fr)}.col+.col{border-left:0;border-top:1px solid var(--line)}.slots{grid-template-columns:repeat(3,minmax(0,1fr));max-height:none}.slots button{font-size:14px}.bar .cta{min-height:42px;padding:0 14px;font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.sheet{animation:up .5s ease-out both}@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Smit Coronado</a>
+    <nav class="links" aria-label="Secciones">
+      <a href="#servicios">Servicios</a><a href="#caso">Caso real</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
+    </nav>
+    <a class="cta" href="#agendar">Agendar reunión</a>
+  </div>
+</div>
+
+<header class="band" id="inicio">
+  <div class="wrap hero">
+    <div class="who">
+      <p class="name">Smit Coronado · Marca personal para expertos</p>
+      <h1>Te llevo de desconocido a referente</h1>
+      <p class="lead">Ayudo a médicos, abogados, coaches y otros profesionales a que la gente los vea, los entienda y les escriba. Marcas que conectan, no solo videos bonitos: guiones, cámara y contenido explicado simple.</p>
+      <div class="btns"><a class="cta" href="#agendar">Agenda una reunión</a><a class="cta alt" id="heroWa" href="#" target="_blank" rel="noopener">Escríbeme por WhatsApp</a></div>
+      <nav class="soc" id="redes" aria-label="Redes sociales"></nav>
+    </div>
+    <div class="pic"><img src="foto.jpg" alt="Foto de Smit Coronado" width="480" height="480"></div>
+  </div>
+</header>
+
+<section class="band serv" id="servicios">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Cómo te ayudo</h2>
+      <p class="lead">Trabajo contigo, no por ti: tú pones tu conocimiento y tu cara; yo pongo los guiones, la dirección y el sistema.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Para empezar</span>
+        <h3>Revisión de tu perfil</h3>
+        <p>Miramos tus redes y te digo qué está frenando que te escriban. Escríbeme la palabra MARCA y empezamos.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Taller</span>
+        <h3>Taller de cámara</h3>
+        <p>Aprende a hablar a cámara sin trabarte y a explicar tu tema para que lo entienda alguien que no sabe nada.</p>
+        <ul><li>Cómo abrir un video para que no lo pasen</li><li>Postura, voz y mirada</li><li>Práctica con tu propio tema</li></ul>
+      </div>
+      <div class="card main">
+        <span class="tag">Acompañamiento mensual</span>
+        <h3>Plan de marca personal</h3>
+        <p>Construimos tu marca mes a mes con un sistema claro.</p>
+        <ul><li>Guiones escritos para ti</li><li>Grabación dirigida</li><li>Edición de tus videos</li><li>Te enseño a hablar a cámara</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band book" id="agendar">
+  <div class="wrap">
+    <div class="bookhead">
+      <div>
+        <h2>Agenda una reunión conmigo</h2>
+        <p>Elige el día y la hora que te sirvan. La cita queda en mi calendario al momento y te llega la invitación a tu correo.</p>
+      </div>
+      <div class="meta"><span id="mDur">30 min</span><span>Videollamada</span><span id="mZona">Hora de Colombia</span></div>
+    </div>
+
+    <div class="sheet" id="hoja">
+      <div class="col">
+        <div class="lab">1. Elige el día</div>
+        <div class="mhead"><strong id="mes"></strong><div class="nav"><button type="button" id="prev" aria-label="Mes anterior">‹</button><button type="button" id="next" aria-label="Mes siguiente">›</button></div></div>
+        <div class="grid" id="cal"></div>
+      </div>
+      <div class="col">
+        <div class="lab">2. Elige la hora</div>
+        <div class="day" id="diaSel">Ningún día elegido</div>
+        <div class="slots" id="horas"><p class="empty">Toca un día en azul para ver las horas libres.</p></div>
+      </div>
+      <div class="col f">
+        <div class="lab">3. Tus datos</div>
+        <form id="form" novalidate>
+          <div class="pick" id="resumen">Aún no eliges día y hora.</div>
+          <label for="fNom">Nombre y apellido<input id="fNom" autocomplete="name" required></label>
+          <label for="fTel">WhatsApp<input id="fTel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+57 300 000 0000" required></label>
+          <label for="fMail">Correo<input id="fMail" type="email" autocomplete="email" required></label>
+          <label for="fProf">¿A qué te dedicas?<input id="fProf" placeholder="Ej.: nutricionista, abogada, coach"></label>
+          <label for="fTema">¿De qué quieres hablar?<textarea id="fTema" placeholder="Cuéntame en una o dos líneas"></textarea></label>
+          <p class="err" id="err" aria-live="polite"></p>
+          <button class="go" id="enviar" type="submit" disabled>Reservar reunión</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="sheet done" id="listo" aria-live="polite">
+      <p class="big" id="lTit">¡Tu reunión quedó agendada!</p>
+      <p id="lTxt"></p>
+      <div class="acts">
+        <a class="wa" id="lWa" href="#" target="_blank" rel="noopener">Escribirme por WhatsApp</a>
+        <a class="gc" id="lGc" href="#" target="_blank" rel="noopener">Añadir a Google Calendar</a>
+        <button class="ghost" id="lOtra" type="button">Agendar otra reunión</button>
+      </div>
+      <p class="empty" id="lAlt"></p>
+    </div>
+    <p class="note">Si no puedes asistir, avísame por WhatsApp y la movemos.</p>
+  </div>
+</section>
+
+<section class="band" id="caso">
+  <div class="wrap caso">
+    <div>
+      <h2>Caso real: de un nombre más a una marca que recuerdan</h2>
+      <p class="lead" style="margin-top:16px">El Dr. Jesús Nieves es médico y atleta. Su nombre era como el de muchos médicos. Le construimos una marca con nombre propio: hoy la gente lo llama "doc.enforma" y a veces hasta olvida decir Jesús.</p>
+      <div class="facts">
+        <div><b>+400 seguidores</b><span>en la primera semana del lanzamiento</span></div>
+        <div><b>Patrocinio de ARFIT</b><span>le dan la suplementación gracias a su marca</span></div>
+      </div>
+    </div>
+    <div class="rename" aria-label="Cambio de nombre">
+      <span class="old">Jesús Nieves</span>
+      <span class="arrow">↓</span>
+      <span class="new">@doc.enforma</span>
+      <span style="color:var(--mute)">Médico y atleta</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap how">
+    <h2>Cómo es la reunión</h2>
+    <div class="steps">
+      <div><b>1</b><h3>Me cuentas dónde estás</h3><p>Tu profesión, qué publicas hoy y qué te gustaría lograr con tu marca.</p></div>
+      <div><b>2</b><h3>Revisamos tus redes</h3><p>Miramos juntos tu perfil y vemos qué te está frenando, en palabras simples.</p></div>
+      <div><b>3</b><h3>Sales con un plan</h3><p>Te llevas los primeros pasos claros, trabajemos juntos o no.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band faq" id="preguntas">
+  <div class="wrap faqgrid">
+    <h2>Preguntas frecuentes</h2>
+    <div>
+      <details><summary>¿Cuánto cuesta la reunión?</summary><p>Esta primera reunión no tiene costo. Es para conocernos y ver si te puedo ayudar.</p></details>
+      <details><summary>¿Tengo que saber grabar o hablar a cámara?</summary><p>No. Te enseño a hablar a cámara desde cero y te dirijo mientras grabas.</p></details>
+      <details><summary>¿Necesito equipo caro?</summary><p>No. Con tu celular basta para empezar. Si quieres mejorar, te digo qué comprar y qué no.</p></details>
+      <details><summary>¿Trabajas con mi profesión?</summary><p>Trabajo con cualquier profesional que quiera volverse referente en su tema: médicos, abogados, odontólogos, psicólogos, coaches, entrenadores y más.</p></details>
+      <details><summary>¿Me garantizas clientes?</summary><p>No te prometo números. Trabajamos para que la gente te vea, te entienda y te escriba, con contenido constante y bien hecho.</p></details>
+      <details><summary>¿Cómo me conecto a la reunión?</summary><p>Te llega la invitación a tu correo y te envío el enlace de la videollamada por WhatsApp antes de la hora.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contacto">
+  <div class="wrap">
+    <div>
+      <h2>Hablemos de tu marca</h2>
+      <p>Agenda una reunión o escríbeme directo. Te respondo yo, no un asistente.</p>
+      <nav class="soc" id="redes2" aria-label="Redes sociales"></nav>
+    </div>
+    <div class="btns"><a class="cta" href="#agendar">Agendar reunión</a><a class="cta alt" id="footWa" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© <span id="anio"></span> Smit Coronado</span><span>Marca personal para expertos</span></div></footer>
+
+<script>
+{
+/* ====== EDITA AQUÍ TUS DATOS ====== */
+const CONFIG = {
+  // Enlace del conector de Google Calendar (Apps Script). Vacío = la cita se confirma solo por WhatsApp.
+  api: "",
+  whatsapp: "573337668382",
+  whatsappTexto: "+57 333 766 8382",
+  duracion: 30,                       // minutos por reunión
+  zona: "Hora de Colombia",
+  utc: -5,
+  dias: [1,2,3,4,5],                  // 0=domingo … 6=sábado
+  bloques: [["09:00","12:00"],["15:00","18:00"]],
+  anticipacionHoras: 3,
+  mesesAdelante: 2,
+  ocupadas: [],                       // horas tomadas a mano, ej.: "2026-12-10 09:30"
+  redes: [
+    {red:"instagram", usuario:"@smitcoronado.brand", url:"https://www.instagram.com/smitcoronado.brand/"},
+    {red:"tiktok",    usuario:"@smit.coronado",      url:"https://www.tiktok.com/@smit.coronado"},
+    {red:"youtube",   usuario:"@Smitcoronadobrand",  url:"https://www.youtube.com/@Smitcoronadobrand"},
+    {red:"whatsapp",  usuario:"+57 333 766 8382",    url:"https://wa.me/573337668382?text=" + encodeURIComponent("Hola Smit, vengo de tu página web.")}
+  ]
+};
+/* ================================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ICON = {
+  instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>',
+  tiktok:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.4 2.3 1.9 3.8 4.1 4v3.1c-1.5 0-2.9-.4-4.1-1.2v6.3a6 6 0 1 1-6-6c.3 0 .6 0 .9.1v3.2a2.9 2.9 0 1 0 2 2.7V3h3.1z"/></svg>',
+  youtube:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10 15V9l5.2 3L10 15z"/></svg>',
+  whatsapp:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>'
+};
+const redesHTML = CONFIG.redes.filter(r => /^https:\/\//.test(r.url)).map(r =>
+  `<a href="${esc(r.url)}" target="_blank" rel="noopener">${ICON[r.red]||""}<span>${esc(r.usuario)}</span></a>`).join("");
+$("redes").innerHTML = redesHTML;
+$("redes2").innerHTML = redesHTML;
+const waBase = `https://wa.me/${CONFIG.whatsapp}?text=` + encodeURIComponent("Hola Smit, vengo de tu página web.");
+$("heroWa").href = waBase; $("footWa").href = waBase;
+$("anio").textContent = new Date().getFullYear();
+$("mDur").textContent = CONFIG.duracion + " min";
+$("mZona").textContent = CONFIG.zona;
+
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const pad = n => String(n).padStart(2,"0");
+const toMin = t => { const [h,m] = t.split(":").map(Number); return h*60+m; };
+const fmtH = m => { const h = Math.floor(m/60), mm = m%60, ap = h<12?"a. m.":"p. m."; return `${((h+11)%12)+1}:${pad(mm)} ${ap}`; };
+const hhmm = m => `${pad(Math.floor(m/60))}:${pad(m%60)}`;
+const key = (y,mo,d) => `${y}-${pad(mo+1)}-${pad(d)}`;
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+/* "ahora" en la hora del dueño de la agenda */
+const ahoraZona = () => new Date(Date.now() + CONFIG.utc*3600e3);
+const nowZ = ahoraZona();
+const hoyY = nowZ.getUTCFullYear(), hoyM = nowZ.getUTCMonth(), hoyD = nowZ.getUTCDate();
+const minLimite = () => { const z = ahoraZona(); return Date.UTC(z.getUTCFullYear(),z.getUTCMonth(),z.getUTCDate(),z.getUTCHours(),z.getUTCMinutes()) + CONFIG.anticipacionHoras*3600e3; };
+
+const ocupadas = new Set(CONFIG.ocupadas);
+let vy = hoyY, vm = hoyM, selDia = null, selMin = null, enviando = false;
+
+function slotsDe(y,mo,d){
+  const out = [], lim = minLimite();
+  for (const [a,b] of CONFIG.bloques)
+    for (let m = toMin(a); m + CONFIG.duracion <= toMin(b); m += CONFIG.duracion){
+      const libre = Date.UTC(y,mo,d,0,m) >= lim && !ocupadas.has(`${key(y,mo,d)} ${hhmm(m)}`);
+      out.push({m, libre});
+    }
+  return out;
+}
+function diaOk(y,mo,d){
+  if (!CONFIG.dias.includes(new Date(Date.UTC(y,mo,d)).getUTCDay())) return false;
+  return slotsDe(y,mo,d).some(s => s.libre);
+}
+
+function pintarCal(){
+  $("mes").textContent = `${cap(MESES[vm])} ${vy}`;
+  const offset = (new Date(Date.UTC(vy,vm,1)).getUTCDay() + 6) % 7;   // semana empieza en lunes
+  const total = new Date(Date.UTC(vy,vm+1,0)).getUTCDate();
+  let h = ["L","M","M","J","V","S","D"].map(x => `<div class="dw">${x}</div>`).join("");
+  h += "<div></div>".repeat(offset);
+  for (let d = 1; d <= total; d++){
+    const ok = diaOk(vy,vm,d), k = key(vy,vm,d);
+    const cls = [ok?"ok":"", selDia===k?"sel":"", (vy===hoyY&&vm===hoyM&&d===hoyD)?"hoy":""].join(" ");
+    h += `<button type="button" class="${cls}" data-d="${d}" ${ok?"":"disabled"} aria-label="${d} de ${MESES[vm]}">${d}</button>`;
+  }
+  $("cal").innerHTML = h;
+  $("prev").disabled = (vy===hoyY && vm===hoyM);
+  $("next").disabled = Date.UTC(vy,vm+1,1) >= Date.UTC(hoyY, hoyM + CONFIG.mesesAdelante, 1);
+}
+
+function pintarHoras(){
+  if (!selDia){ $("diaSel").textContent = "Ningún día elegido"; $("horas").innerHTML = '<p class="empty">Toca un día en azul para ver las horas libres.</p>'; return; }
+  const [y,mo,d] = selDia.split("-").map(Number);
+  $("diaSel").textContent = `${DIAS[new Date(Date.UTC(y,mo-1,d)).getUTCDay()]} ${d} de ${MESES[mo-1]}`;
+  $("horas").innerHTML = slotsDe(y,mo-1,d).map(s =>
+    `<button type="button" data-m="${s.m}" class="${selMin===s.m?"sel":""}" ${s.libre?"":"disabled"}>${fmtH(s.m)}</button>`).join("");
+}
+
+function resumenTxt(){
+  if (!selDia || selMin===null) return null;
+  const [y,mo,d] = selDia.split("-").map(Number);
+  return `${DIAS[new Date(Date.UTC(y,mo-1,d)).getUTCDay()]} ${d} de ${MESES[mo-1]}, ${fmtH(selMin)} (${CONFIG.zona})`;
+}
+function pintarResumen(){
+  const r = resumenTxt();
+  $("resumen").innerHTML = r ? `Tu reunión: <b>${esc(r)}</b> · ${CONFIG.duracion} min` : "Aún no eliges día y hora.";
+  $("enviar").disabled = !r || enviando;
+}
+function primerLibre(){
+  for (let i = 0; i < 70; i++){
+    const t = new Date(Date.UTC(hoyY,hoyM,hoyD+i));
+    const y = t.getUTCFullYear(), mo = t.getUTCMonth(), d = t.getUTCDate();
+    if (diaOk(y,mo,d)){ vy = y; vm = mo; selDia = key(y,mo,d); return; }
+  }
+}
+function repintar(){ pintarCal(); pintarHoras(); pintarResumen(); }
+
+$("cal").addEventListener("click", e => {
+  const b = e.target.closest("button[data-d]"); if (!b || b.disabled) return;
+  selDia = key(vy,vm,Number(b.dataset.d)); selMin = null; repintar();
+  if (innerWidth < 600) $("diaSel").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("horas").addEventListener("click", e => {
+  const b = e.target.closest("button[data-m]"); if (!b || b.disabled) return;
+  selMin = Number(b.dataset.m); pintarHoras(); pintarResumen();
+  if (innerWidth < 1000) $("resumen").scrollIntoView({behavior:"smooth",block:"center"});
+});
+$("prev").addEventListener("click", () => { vm--; if (vm<0){vm=11;vy--;} pintarCal(); });
+$("next").addEventListener("click", () => { vm++; if (vm>11){vm=0;vy++;} pintarCal(); });
+
+/* Horas ocupadas desde tu Google Calendar */
+async function cargarOcupadas(){
+  if (!CONFIG.api) return;
+  try {
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 10000);
+    const r = await fetch(CONFIG.api + "?accion=ocupadas", {signal: ctl.signal});
+    clearTimeout(t);
+    const j = await r.json();
+    if (j && Array.isArray(j.ocupadas)) {
+      j.ocupadas.forEach(x => ocupadas.add(String(x)));
+      if (selDia){ const [y,mo,d] = selDia.split("-").map(Number); if (!diaOk(y,mo-1,d)) { selDia = null; selMin = null; primerLibre(); } }
+      if (selDia && selMin !== null && ocupadas.has(`${selDia} ${hhmm(selMin)}`)) selMin = null;
+      repintar();
+    }
+  } catch (e) { /* sin conexión: se muestran las horas de siempre */ }
+}
+
+async function guardarEnCalendario(datos){
+  if (!CONFIG.api) return {ok:false, sinApi:true};
+  try {
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 20000);
+    const r = await fetch(CONFIG.api, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(datos), signal: ctl.signal});
+    clearTimeout(t);
+    return await r.json();
+  } catch (e) { return {ok:false, red:true}; }
+}
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (enviando) return;
+  const nom = $("fNom").value.trim(), tel = $("fTel").value.trim(), mail = $("fMail").value.trim();
+  const prof = $("fProf").value.trim(), tema = $("fTema").value.trim();
+  if (!resumenTxt()) { $("err").textContent = "Elige un día y una hora."; return; }
+  if (!nom || !tel || !mail) { $("err").textContent = "Escribe tu nombre, WhatsApp y correo."; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { $("err").textContent = "Revisa tu correo."; return; }
+  $("err").textContent = "";
+  const r = resumenTxt();
+  enviando = true; $("enviar").disabled = true; $("enviar").textContent = "Agendando…";
+  const res = await guardarEnCalendario({fecha: selDia, hora: hhmm(selMin), nombre: nom, whatsapp: tel, correo: mail, profesion: prof, tema});
+  enviando = false; $("enviar").textContent = "Reservar reunión";
+
+  if (res && res.motivo === "ocupada") {
+    ocupadas.add(`${selDia} ${hhmm(selMin)}`); selMin = null; repintar();
+    $("err").textContent = "Alguien acaba de tomar esa hora. Elige otra, por favor.";
+    return;
+  }
+  const guardada = !!(res && res.ok);
+  const mensaje = `Hola Smit, ${guardada ? "acabo de agendar" : "quiero confirmar"} mi reunión.\n\nFecha: ${r}\nNombre: ${nom}\nWhatsApp: ${tel}\nCorreo: ${mail}` +
+    (prof?`\nMe dedico a: ${prof}`:"") + (tema?`\nQuiero hablar de: ${tema}`:"");
+  $("lWa").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+
+  const [y,mo,d] = selDia.split("-").map(Number);
+  const ini = new Date(Date.UTC(y,mo-1,d,0,selMin) - CONFIG.utc*3600e3);
+  const fin = new Date(ini.getTime() + CONFIG.duracion*60e3);
+  const g = t => `${t.getUTCFullYear()}${pad(t.getUTCMonth()+1)}${pad(t.getUTCDate())}T${pad(t.getUTCHours())}${pad(t.getUTCMinutes())}00Z`;
+  $("lGc").href = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+    `&text=${encodeURIComponent("Reunión con Smit Coronado")}&dates=${g(ini)}/${g(fin)}` +
+    `&details=${encodeURIComponent("Te envío el enlace de la videollamada por WhatsApp antes de la reunión.")}`;
+
+  if (guardada) {
+    $("lTit").textContent = "¡Tu reunión quedó agendada!";
+    $("lTxt").textContent = `${nom}, te espero el ${r}. Te llegó la invitación a ${mail} y te envío el enlace de la videollamada por WhatsApp.`;
+    $("lWa").textContent = "Escribirme por WhatsApp";
+    $("lGc").style.display = "none";
+    ocupadas.add(`${selDia} ${hhmm(selMin)}`);
+  } else {
+    $("lTit").textContent = "¡Listo! Falta un paso.";
+    $("lTxt").textContent = `${nom}, apartaste el ${r}. Toca “Confirmar por WhatsApp” para enviarme el mensaje y dejarla firme.`;
+    $("lWa").textContent = "Confirmar por WhatsApp";
+    $("lGc").style.display = "";
+  }
+  $("lAlt").innerHTML = `Mi WhatsApp: <a href="https://wa.me/${esc(CONFIG.whatsapp)}" target="_blank" rel="noopener">${esc(CONFIG.whatsappTexto)}</a>`;
+  $("hoja").style.display = "none";
+  $("listo").classList.add("on");
+  $("listo").scrollIntoView({behavior:"smooth",block:"center"});
+});
+$("lOtra").addEventListener("click", () => {
+  $("listo").classList.remove("on"); $("hoja").style.display = "";
+  selMin = null; repintar();
+});
+
+primerLibre();
+repintar();
+cargarOcupadas();
+}
+</script>
+</body>
+</html>
