@@ -4,234 +4,344 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smit Coronado | Marca personal para expertos</title>
-<meta name="claude:search" content="Sitio web personal de un estratega de marca personal para profesionales. Presenta quién es, sus redes, sus servicios y un caso real, y en el centro tiene un calendario para agendar una reunión virtual que se confirma sola. Parecido a una página de reservas tipo Calendly unida a una web personal.">
+<meta name="claude:search" content="Sitio web personal de un estratega de marca personal para profesionales, con diseño de agencia. Presenta quién es, el problema que resuelve, su método, servicios y un caso real, y en el centro tiene un calendario para agendar una reunión virtual que se guarda en su calendario. Parecido a una landing de consultor unida a una página de reservas tipo Calendly.">
 <meta name="description" content="Smit Coronado, marca personal para expertos. Te llevo de desconocido a referente: guiones, cámara y contenido. Agenda una reunión virtual.">
 <meta property="og:title" content="Smit Coronado | Marca personal para expertos">
 <meta property="og:description" content="Te llevo de desconocido a referente. Agenda una reunión virtual conmigo.">
-<meta property="og:image" content="foto.jpg">
+<meta property="og:image" content="https://smitcoronado.vercel.app/foto.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#2a3cf0">
+<meta name="theme-color" content="#08090f">
 <link rel="icon" href="foto.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE personal, cercano y profesional: una tarjeta de presentación que se abre en una agenda
-   IDEA una agenda de papel impresa: hoja blanca, líneas finas, tinta negra y un sello cobalto en el día elegido
-   PICTURE el calendario vivo con sus horas, al centro de la página sobre una banda cobalto
-   COLOUR blanco, tinta #111, cobalto #2a3cf0 dominante en la banda, piedra #efece7 para paneles
-   TYPE Schibsted Grotesk 800 para títulos + Schibsted Grotesk 400/500 para texto
-   LAYOUT barra, quién soy y redes; servicios; al centro la agenda; caso, llamada, preguntas y contacto; en el celular todo en una columna */
-:root{color-scheme:light;--bg:#ffffff;--ink:#0b0d14;--mute:#5a6070;--line:#e6e8ee;--panel:#f5f6f9;--card:#ffffff;--co:#2f45ff;--co2:#2236e0;--on:#ffffff;--shadow:0 1px 2px rgba(16,24,40,.05),0 12px 32px -12px rgba(16,24,40,.14)}
+/* VOICE premium y sobrio, como la web de un consultor de alto nivel
+   IDEA una revista de negocios: portada oscura con retrato, páginas blancas con grandes titulares y datos
+   PICTURE el retrato en marco con datos reales flotando; luego la agenda viva al centro sobre cobalto
+   COLOUR tinta #08090f, blanco, cobalto #3048ff, gris claro #f4f5f8
+   TYPE Manrope 800 display + Inter texto
+   LAYOUT portada oscura título | retrato; franja de profesiones; problema → método; servicios; caso; agenda; reunión; preguntas; cierre oscuro */
+:root{color-scheme:light;--ink:#08090f;--ink2:#151826;--mute:#5b6172;--line:#e7e8ee;--soft:#f4f5f8;--co:#3048ff;--co2:#2237e6;--glow:rgba(48,69,255,.55);--sh:0 1px 2px rgba(16,24,40,.06),0 20px 40px -20px rgba(16,24,40,.18)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;scroll-behavior:smooth}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(38px,5.6vw,64px)}
-h2{font-size:clamp(28px,3.4vw,42px)}
-h3{font-size:20px;letter-spacing:-.01em}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.band{padding-block:clamp(64px,8vw,128px);padding-left:max(5vw,18px);padding-right:max(5vw,18px)}
+.wrap{max-width:1200px;margin:0 auto}
+h1,h2,h3{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,6.6vw,88px)}
+h2{font-size:clamp(34px,4.4vw,58px)}
+h3{font-size:21px;letter-spacing:-.02em;line-height:1.2}
 p{margin:0}
 a{color:inherit}
 button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--co2);outline-offset:2px}
-.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:60ch}
+:focus-visible{outline:3px solid var(--co);outline-offset:3px}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--co)}
+.kick::before{content:"";width:24px;height:2px;background:currentColor}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:58ch}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.head .kick{grid-column:1/-1}
 
-.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
-.bar .wrap{display:flex;align-items:center;gap:16px;justify-content:space-between}
-.brand{font-family:Manrope,Inter,sans-serif;font-weight:800;text-decoration:none;font-size:18px;letter-spacing:-.02em;white-space:nowrap}
-.links{display:flex;gap:4px;flex-wrap:wrap}
-.links a{text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:500;font-size:15px}
-.links a:hover{background:var(--panel)}
-.cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--co);color:var(--on);font-weight:700;text-decoration:none;white-space:nowrap}
-.cta{box-shadow:0 8px 20px -8px rgba(47,69,255,.6);transition:transform .15s,background .15s}.cta:hover{background:var(--co2);transform:translateY(-1px)}.cta.alt{box-shadow:none}
-.cta.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
-.cta.alt:hover{background:var(--panel)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;background:var(--co);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;box-shadow:0 10px 30px -10px var(--glow);transition:transform .2s,background .2s,box-shadow .2s}
+.cta:hover{background:var(--co2);transform:translateY(-2px);box-shadow:0 16px 36px -12px var(--glow)}
+.cta svg{width:18px;height:18px}
+.cta.line{background:transparent;color:inherit;border:1px solid currentColor;box-shadow:none}
+.cta.line:hover{background:rgba(127,127,127,.12)}
 
-.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.hero .who p.lead{margin-top:18px}
-.hero .name{font-size:19px;font-weight:700;margin-bottom:14px;color:var(--co2)}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.pic{position:relative;justify-self:center;width:min(100%,400px)}
-.pic img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;display:block;border:8px solid #fff;box-shadow:0 0 0 2px var(--co),var(--shadow)}
-.pic::before{content:"";position:absolute;inset:-6% -6% auto auto;width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(47,69,255,.22),transparent 70%);z-index:-1}
-.float{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px 14px;font-size:14px;line-height:1.3;white-space:nowrap}
-.float b{display:block;font-family:Manrope,sans-serif;font-size:15px}
-.f1{left:-14%;bottom:6%}.f2{right:-12%;top:4%}
-.live{display:inline-flex;align-items:center;gap:8px;background:#ecfdf3;color:#067647;border:1px solid #abefc6;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600;margin-bottom:18px}
-.live i{width:8px;height:8px;border-radius:50%;background:#12b76a;box-shadow:0 0 0 4px rgba(18,183,106,.18)}
-.proof{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
-.proof div{font-size:14px;color:var(--mute)}
-.proof b{display:block;font-family:Manrope,sans-serif;font-size:22px;color:var(--ink);letter-spacing:-.02em}
-.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:14px;opacity:.95}
-.trust span::before{content:"✓";font-weight:700;margin-right:6px}
-.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.soc a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;background:var(--card)}
-.soc a:hover{border-color:var(--ink)}
-.soc svg{width:22px;height:22px;flex:none}
+.bar{position:fixed;inset:0 0 auto;z-index:20;padding:14px max(5vw,18px);transition:background .3s,border-color .3s,color .3s;border-bottom:1px solid transparent;color:#fff}
+.bar.solid{background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-color:var(--line);color:var(--ink)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Manrope,sans-serif;font-weight:800;font-size:19px;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+.brand img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.links{display:flex;gap:2px}
+.links a{text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:500;font-size:15px;opacity:.85}
+.links a:hover{opacity:1;background:rgba(127,127,127,.14)}
+.bar .cta{min-height:44px;padding:0 20px;font-size:15px}
 
-.serv{background:var(--panel)}
-.shead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:28px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:10px}
+.hero{background:radial-gradient(900px 520px at 78% 30%,rgba(48,69,255,.38),transparent 65%),radial-gradient(700px 500px at 0% 100%,rgba(48,69,255,.16),transparent 60%),var(--ink);color:#fff;padding-top:clamp(120px,12vw,170px);padding-bottom:clamp(64px,7vw,110px);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 70%);pointer-events:none}
+.hgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(36px,5vw,80px);align-items:center}
+.live{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);border-radius:999px;padding:7px 14px 7px 12px;font-size:14px;font-weight:500;margin-bottom:28px}
+.live i{width:8px;height:8px;border-radius:50%;background:#32d583;box-shadow:0 0 0 4px rgba(50,213,131,.2)}
+.hero h1 span{background:linear-gradient(90deg,#fff 0%,#aeb8ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{color:rgba(255,255,255,.72);margin-top:26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hero .cta.line{color:#fff;border-color:rgba(255,255,255,.35)}
+.soc{display:flex;flex-wrap:wrap;gap:10px}
+.soc a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;border:1px solid var(--line);background:#fff;transition:border-color .2s,transform .2s}
+.soc a:hover{border-color:var(--ink);transform:translateY(-1px)}
+.soc svg{width:20px;height:20px;flex:none}
+.hero .soc{margin-top:34px}
+.hero .soc a,.closing .soc a{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16);color:#fff}
+.hero .soc a:hover,.closing .soc a:hover{border-color:rgba(255,255,255,.6)}
+.portrait{position:relative;justify-self:end;width:min(100%,440px)}
+.frame{border-radius:28px;padding:10px;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.04));box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.frame img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:20px}
+.chip{position:absolute;background:rgba(255,255,255,.96);color:var(--ink);border-radius:16px;padding:12px 16px;box-shadow:0 20px 40px -16px rgba(0,0,0,.55);font-size:13px;line-height:1.35;white-space:nowrap}
+.chip b{display:block;font-family:Manrope,sans-serif;font-size:22px;letter-spacing:-.03em;line-height:1.1}
+.chip.c1{left:-15%;bottom:14%}
+.chip.c2{right:-9%;top:9%}
+.chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--co);margin-right:6px;vertical-align:1px}
+
+.strip{background:var(--ink2);color:rgba(255,255,255,.7);overflow:hidden;border-top:1px solid rgba(255,255,255,.08);padding:20px 0}
+.track{display:flex;gap:48px;width:max-content;animation:roll 38s linear infinite;font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(18px,2vw,24px);letter-spacing:-.02em;white-space:nowrap}
+.track span{display:inline-flex;align-items:center;gap:48px}
+.track span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--co)}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto;justify-content:center;gap:16px 32px;padding:0 18px}}
+
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pain{border:1px solid var(--line);border-radius:22px;padding:30px;background:#fff}
+.pain .q{font-family:Manrope,sans-serif;font-size:40px;line-height:1;color:var(--co);font-weight:800}
+.pain h3{margin:14px 0 10px}
+.pain p{color:var(--mute)}
+.method{margin-top:20px;background:var(--ink);color:#fff;border-radius:28px;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:32px 56px;position:relative;overflow:hidden}
+.method::before{content:"";position:absolute;right:-120px;top:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(48,69,255,.5),transparent 65%)}
+.method h3{font-size:clamp(28px,3vw,38px);position:relative}
+.method>div>p{color:rgba(255,255,255,.65);margin-top:14px;position:relative}
+.mstep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
+.mstep div{border-left:1px solid rgba(255,255,255,.14);padding:4px 24px}
+.mstep b{display:block;font-family:Manrope,sans-serif;font-size:clamp(30px,3vw,40px);letter-spacing:-.04em;line-height:1;margin-bottom:12px}
+.mstep b em{font-style:normal;color:#8c9bff}
+.mstep p{color:rgba(255,255,255,.65);font-size:15px}
+
+.serv{background:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--sh);transition:transform .25s}
+.card:hover{transform:translateY(-4px)}
+.card .n{font-size:14px;font-weight:600;color:var(--mute)}
 .card p{color:var(--mute)}
-.card ul{margin:4px 0 0;padding-left:20px;color:var(--mute)}
-.card li{margin:3px 0}
-.card .tag{align-self:flex-start;font-size:13px;font-weight:700;color:var(--co2);background:color-mix(in srgb,var(--co) 10%,transparent);border-radius:999px;padding:4px 12px}
-.card.main{border:2px solid var(--co)}
+.card ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.card li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.card li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--co) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.card .go2{margin-top:auto;padding-top:18px;font-weight:600;color:var(--co);text-decoration:none;position:relative;z-index:1}
+.card .go2:hover{text-decoration:underline}
+.card.dark{background:var(--ink);color:#fff;border-color:var(--ink);position:relative;overflow:hidden}
+.card.dark::after{content:"";position:absolute;right:-80px;bottom:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(48,69,255,.55),transparent 70%)}
+.card.dark p,.card.dark .n{color:rgba(255,255,255,.65)}
+.card.dark .go2{color:#aeb8ff}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;background:var(--co);color:#fff;border-radius:999px;padding:4px 12px}
 
-.book{background:linear-gradient(160deg,#2f45ff 0%,#1f2fc2 100%);color:var(--on)}
-.bookhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:24px}
-.bookhead p{max-width:52ch;opacity:.92;margin-top:10px}
-.meta{display:flex;flex-wrap:wrap;gap:8px}
-.meta span{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500;white-space:nowrap}
-.sheet{background:var(--card);color:var(--ink);border-radius:22px;box-shadow:0 30px 60px -20px rgba(8,12,60,.45);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) minmax(0,1fr)}
-.col{padding:clamp(18px,2.4vw,28px)}
+.caso{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:center}
+.rename{border-radius:28px;background:var(--soft);border:1px solid var(--line);padding:clamp(32px,4vw,56px);display:grid;gap:18px}
+.rename .old{font-family:Manrope,sans-serif;font-size:clamp(22px,2.4vw,30px);font-weight:700;color:#9aa0ae;text-decoration:line-through;text-decoration-thickness:2px}
+.rename .arr{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--co)}
+.rename .new{font-family:Manrope,sans-serif;font-size:clamp(40px,5.4vw,68px);font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--ink);overflow-wrap:anywhere}
+.rename .new span{color:var(--co)}
+.rename small{color:var(--mute);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
+.stat{border-top:2px solid var(--ink);padding-top:16px}
+.stat b{display:block;font-family:Manrope,sans-serif;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.04em;line-height:1}
+.stat span{color:var(--mute);font-size:15px;display:block;margin-top:8px}
+.quote{margin-top:28px;font-size:18px;color:var(--ink);border-left:3px solid var(--co);padding-left:18px}
+
+.book{background:radial-gradient(800px 500px at 90% 0%,rgba(255,255,255,.14),transparent 60%),linear-gradient(160deg,#3048ff,#1b27b8);color:#fff}
+.bookhead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-bottom:28px}
+.bookhead .kick{color:#cdd3ff;grid-column:1/-1}
+.bookhead p{color:rgba(255,255,255,.8)}
+.trust{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.trust>span{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500;white-space:nowrap}
+.trust svg{width:15px;height:15px}
+.sheet{background:#fff;color:var(--ink);border-radius:26px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) minmax(0,1fr);box-shadow:0 40px 80px -30px rgba(5,8,50,.6)}
+.col{padding:clamp(20px,2.6vw,32px)}
 .col+.col{border-left:1px solid var(--line)}
-.lab{font-size:14px;font-weight:700;color:var(--mute);margin-bottom:12px}
-.mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.mhead strong{font-size:20px;font-family:Manrope,sans-serif}
+.lab{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:16px}
+.lab i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.mhead strong{font-size:20px;font-family:Manrope,sans-serif;letter-spacing:-.02em}
 .nav{display:flex;gap:6px}
-.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px}
+.nav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:18px}
+.nav button:hover:not(:disabled){border-color:var(--ink)}
 .nav button:disabled{opacity:.3;cursor:default}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .grid .dw{font-size:13px;color:var(--mute);font-weight:500;padding:4px 0}
-.grid button{aspect-ratio:1;min-height:40px;border:0;border-radius:50%;background:transparent;color:var(--ink);font-weight:500;font-size:16px;position:relative}
-.grid button.ok{background:color-mix(in srgb,var(--co) 10%,transparent);color:var(--co2);font-weight:700}
-.grid button.ok:hover{background:color-mix(in srgb,var(--co) 20%,transparent)}
-.grid button:disabled{color:var(--mute);opacity:.45;cursor:default}
-.grid button.sel{background:var(--co);color:var(--on)}
-.grid button.hoy::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor}
-.slots{display:grid;gap:8px;max-height:420px;overflow:auto;padding-right:4px}
-.slots button{min-height:46px;border:1.5px solid var(--co2);border-radius:12px;background:transparent;color:var(--co2);font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.slots button:hover{background:color-mix(in srgb,var(--co) 10%,transparent)}
-.slots button.sel{background:var(--co);border-color:var(--co);color:var(--on)}
-.slots button:disabled{border-color:var(--line);color:var(--mute);text-decoration:line-through;cursor:default;background:transparent}
+.grid button{aspect-ratio:1;min-height:40px;border:0;border-radius:12px;background:transparent;color:var(--ink);font-weight:500;font-size:15px;position:relative;transition:background .15s}
+.grid button.ok{background:#eef0ff;color:var(--co2);font-weight:700}
+.grid button.ok:hover{background:#dfe3ff}
+.grid button:disabled{color:#b4b8c4;cursor:default}
+.grid button.sel{background:var(--co);color:#fff}
+.grid button.hoy::after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor}
+.slots{display:grid;gap:8px;max-height:430px;overflow:auto;padding-right:4px}
+.slots button{min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;transition:border-color .15s,background .15s}
+.slots button:hover{border-color:var(--co);color:var(--co2)}
+.slots button.sel{background:var(--co);border-color:var(--co);color:#fff}
+.slots button:disabled{color:#b4b8c4;text-decoration:line-through;cursor:default;background:var(--soft);border-color:var(--soft)}
 .empty{color:var(--mute);font-size:15px;padding:12px 0}
-.day{font-weight:700;font-size:17px;margin-bottom:12px}
+.day{font-weight:700;font-size:17px;margin-bottom:12px;font-family:Manrope,sans-serif}
 .day::first-letter{text-transform:uppercase}
 form{display:grid;gap:12px}
-label{display:grid;gap:5px;font-size:14px;font-weight:500}
-input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
-input:focus,textarea:focus{border-color:var(--co2);outline:2px solid color-mix(in srgb,var(--co) 30%,transparent)}
-textarea{min-height:76px;resize:vertical}
-.pick{background:var(--panel);border-radius:12px;padding:10px 12px;font-size:15px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus{outline:0;border-color:var(--co);box-shadow:0 0 0 4px rgba(48,69,255,.15)}
+textarea{min-height:80px;resize:vertical}
+.pick{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px}
 .pick b{white-space:nowrap}
-.go{min-height:52px;border:0;border-radius:12px;background:var(--co);color:#fff;box-shadow:0 8px 20px -8px rgba(47,69,255,.6);font-weight:700;font-size:16px}
-.go:disabled{opacity:.35;cursor:default}
-.err{color:#d2352a;font-size:14px;min-height:1em}
-.done{display:none;padding:clamp(22px,3vw,36px);gap:16px}
+.go{min-height:54px;border:0;border-radius:12px;background:var(--co);color:#fff;font-weight:600;font-size:16px;box-shadow:0 10px 24px -10px var(--glow);transition:background .2s}
+.go:hover:not(:disabled){background:var(--co2)}
+.go:disabled{opacity:.4;cursor:default;box-shadow:none}
+.err{color:#d92d20;font-size:14px;min-height:1em}
+.done{display:none;padding:clamp(28px,4vw,48px);gap:18px}
 .done.on{display:grid;grid-template-columns:minmax(0,1fr)}
-.done .big{font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.done .ok{width:56px;height:56px;border-radius:50%;background:#ecfdf3;color:#12b76a;display:grid;place-items:center}
+.done .big{font-family:Manrope,sans-serif;font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.done p{color:var(--mute);max-width:62ch}
+.done p.big{color:var(--ink)}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
-.acts a,.acts button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px}
-.wa{background:#1f9d55;color:#fff}
-.gc{border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.acts a,.acts button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;font-size:15px}
+.wa{background:#16a34a;color:#fff}
+.gc{border:1px solid var(--line);color:var(--ink);background:#fff}
 .ghost{border:0;background:transparent;color:var(--mute);text-decoration:underline !important}
-.note{font-size:14px;opacity:.9;margin-top:16px}
+.note{font-size:14px;color:rgba(255,255,255,.75);margin-top:18px}
 
-.caso{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.rename{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,3vw,40px);display:grid;gap:14px;text-align:center}
-.rename .old{font-size:clamp(22px,2.6vw,30px);font-weight:700;color:var(--mute);text-decoration:line-through;text-decoration-thickness:2px}
-.rename .arrow{font-size:28px;color:var(--co2);font-weight:800;line-height:1}
-.rename .new{font-family:Manrope,sans-serif;font-size:clamp(32px,4.4vw,52px);font-weight:800;letter-spacing:-.03em;color:var(--co2);line-height:1}
-.facts{display:grid;gap:14px;margin-top:20px}
-.facts div{border-top:1px solid var(--line);padding-top:12px}
-.facts b{display:block;font-size:22px;letter-spacing:-.01em}
-.facts span{color:var(--mute)}
+.how{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:clamp(32px,5vw,72px)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.steps div{background:var(--soft);border-radius:22px;padding:28px}
+.steps b{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;font-family:Manrope,sans-serif;font-size:16px;margin-bottom:18px}
+.steps p{color:var(--mute);margin-top:8px;font-size:15px}
 
-.how{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(24px,4vw,56px)}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
-.steps div{border-top:2px solid var(--ink);padding-top:14px}
-.steps p{color:var(--mute);margin-top:8px}
-.steps b{font-family:Manrope,sans-serif;display:block;font-size:40px;line-height:1;color:var(--co2);margin-bottom:10px;font-weight:800}
-
-.faq{background:var(--panel)}
-.faqgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(24px,4vw,56px)}
-details{border-bottom:1px solid var(--line);padding:4px 0}details:first-child{border-top:1px solid var(--line)}
-summary{cursor:pointer;font-family:Manrope,sans-serif;font-weight:700;font-size:18px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq{background:var(--soft)}
+.faqgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:clamp(32px,5vw,72px)}
+.faqgrid .lead{margin-top:18px}
+.qs{display:grid;gap:10px}
+details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:4px 24px}
+summary{cursor:pointer;font-family:Manrope,sans-serif;font-weight:700;font-size:18px;letter-spacing:-.01em;padding:18px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:24px;line-height:1;color:var(--co2)}
-details[open] summary::after{content:"–"}
-details p{color:var(--mute);padding-bottom:16px;max-width:65ch}
+summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:20px;line-height:1;color:var(--ink);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding-bottom:20px;max-width:65ch}
 
-.contact{background:#0b0d14;color:#fff}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:center}
-.contact p{opacity:.8;margin-top:12px;max-width:50ch}
-.contact .soc a{background:transparent;border-color:rgba(255,255,255,.25);color:#fff}
-.contact .soc a:hover{border-color:#fff}
-.contact .btns{margin-top:0;justify-content:flex-end}
-.contact .cta.alt{color:#fff;border-color:#fff}
-.contact .cta.alt:hover{background:rgba(255,255,255,.1)}
-footer{padding:20px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.closing{background:radial-gradient(700px 400px at 50% 0%,rgba(48,69,255,.4),transparent 70%),var(--ink);color:#fff;text-align:center}
+.closing h2{font-size:clamp(40px,6vw,76px);max-width:16ch;margin:0 auto}
+.closing p{color:rgba(255,255,255,.7);margin:22px auto 0;max-width:52ch;font-size:18px}
+.closing .btns,.closing .soc{justify-content:center}
+.closing .soc{margin-top:28px}
+.closing .cta.line{color:#fff;border-color:rgba(255,255,255,.35)}
+footer{background:var(--ink);color:rgba(255,255,255,.5);font-size:14px;padding:24px max(5vw,18px);border-top:1px solid rgba(255,255,255,.08)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
-@media(max-width:1000px){.sheet{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.col.f{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.cards{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:860px){.float{display:none}.links{display:none}.hero,.caso,.how,.faqgrid,.contact .wrap{grid-template-columns:minmax(0,1fr)}.pic{order:-1;width:min(60%,260px);justify-self:start}.steps{grid-template-columns:minmax(0,1fr)}.contact .btns{justify-content:flex-start}}
-@media(max-width:600px){.float{display:none}.proof b{font-size:19px}.sheet{grid-template-columns:minmax(0,1fr)}.col+.col{border-left:0;border-top:1px solid var(--line)}.slots{grid-template-columns:repeat(3,minmax(0,1fr));max-height:none}.slots button{font-size:14px}.bar .cta{min-height:42px;padding:0 14px;font-size:14px}}
-@media(prefers-reduced-motion:no-preference){.sheet{animation:up .5s ease-out both}@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+
+@media(max-width:1020px){.sheet{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.col.f{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.cards,.pains{grid-template-columns:minmax(0,1fr)}.method{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:880px){.links{display:none}.hgrid,.caso,.how,.faqgrid,.head,.bookhead{grid-template-columns:minmax(0,1fr)}.portrait{justify-self:start;width:min(100%,380px)}.chip.c1{left:-4%}.chip.c2{right:-4%}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.sheet{grid-template-columns:minmax(0,1fr)}.col+.col{border-left:0;border-top:1px solid var(--line)}.slots{grid-template-columns:repeat(3,minmax(0,1fr));max-height:none}.slots button{font-size:14px}.mstep{grid-template-columns:minmax(0,1fr);gap:22px}.mstep div{border-left:0;border-top:1px solid rgba(255,255,255,.14);padding:18px 0 0}.chip{padding:10px 12px}.chip b{font-size:18px}.chip.c1{left:8px;bottom:8%}.chip.c2{right:8px;top:6%}.brand span{display:none}.bar .cta{padding:0 16px}.stats{grid-template-columns:minmax(0,1fr)}.btns .cta{width:100%}}
 </style>
 </head>
 <body>
 
-<div class="bar">
+<div class="bar" id="bar">
   <div class="wrap">
-    <a class="brand" href="#inicio">Smit Coronado</a>
+    <a class="brand" href="#inicio"><img src="foto.jpg" alt="" width="34" height="34"><span>Smit Coronado</span></a>
     <nav class="links" aria-label="Secciones">
-      <a href="#servicios">Servicios</a><a href="#caso">Caso real</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
+      <a href="#metodo">Método</a><a href="#servicios">Servicios</a><a href="#caso">Caso real</a><a href="#preguntas">Preguntas</a>
     </nav>
     <a class="cta" href="#agendar">Agendar reunión</a>
   </div>
 </div>
 
-<header class="band" id="inicio">
-  <div class="wrap hero">
-    <div class="who">
+<header class="hero band" id="inicio">
+  <div class="wrap hgrid">
+    <div>
       <span class="live"><i></i>Agenda abierta esta semana</span>
-      <p class="name">Smit Coronado · Marca personal para expertos</p>
-      <h1>Te llevo de desconocido a referente</h1>
-      <p class="lead">Ayudo a médicos, abogados, coaches y otros profesionales a que la gente los vea, los entienda y les escriba. Marcas que conectan, no solo videos bonitos: guiones, cámara y contenido explicado simple.</p>
-      <div class="btns"><a class="cta" href="#agendar">Agenda una reunión</a><a class="cta alt" id="heroWa" href="#" target="_blank" rel="noopener">Escríbeme por WhatsApp</a></div>
-      <nav class="soc" id="redes" aria-label="Redes sociales"></nav>
-      <div class="proof">
-        <div><b>+400</b>seguidores en una semana<br>para @doc.enforma</div>
-        <div><b>Patrocinio</b>de ARFIT logrado<br>con su marca</div>
-        <div><b>30 min</b>primera reunión<br>sin costo</div>
+      <h1>Te llevo de desconocido a <span>referente</span></h1>
+      <p class="lead">Marca personal para médicos, abogados, coaches y expertos que saben mucho, pero aún no los conoce nadie. Guiones, cámara y contenido para que la gente te vea, te entienda y te escriba.</p>
+      <div class="btns">
+        <a class="cta" href="#agendar">Agenda una reunión gratis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="cta line wa-link" href="#" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
       </div>
+      <nav class="soc redes" aria-label="Redes sociales"></nav>
     </div>
-    <div class="pic"><img src="foto.jpg" alt="Foto de Smit Coronado" width="480" height="480">
-      <div class="float f2"><b>Respondo yo</b>no un asistente</div>
-      <div class="float f1"><b>Guiones + cámara</b>para profesionales</div>
+    <div class="portrait">
+      <div class="frame"><img src="retrato.jpg" alt="Smit Coronado" width="800" height="1000"></div>
+      <div class="chip c2"><span class="dot"></span>Respondo yo,<br>no un asistente</div>
+      <div class="chip c1"><b>+400</b>seguidores en 1 semana<br>para @doc.enforma</div>
     </div>
   </div>
 </header>
 
+<div class="strip" aria-label="Profesionales con los que trabajo">
+  <div class="track" aria-hidden="true"></div>
+</div>
+
+<section class="band" id="metodo">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kick">El problema</span>
+      <h2>Eres bueno en lo tuyo. Pero en redes, nadie lo sabe.</h2>
+      <p class="lead">No es falta de conocimiento. Es que nadie te enseñó a decirlo en 30 segundos, frente a una cámara, para alguien que no sabe nada del tema.</p>
+    </div>
+    <div class="pains">
+      <div class="pain rv"><div class="q">01</div><h3>Publicas y no pasa nada</h3><p>Pocos likes, cero mensajes. Sientes que pierdes el tiempo.</p></div>
+      <div class="pain rv"><div class="q">02</div><h3>Frente a la cámara te trabas</h3><p>Sabes el tema de memoria, pero al grabar no te sale natural.</p></div>
+      <div class="pain rv"><div class="q">03</div><h3>No sabes qué decir</h3><p>Cada semana te quedas en blanco pensando qué publicar.</p></div>
+    </div>
+    <div class="method rv">
+      <div>
+        <span class="kick" style="color:#aeb8ff">El método</span>
+        <h3 style="margin-top:14px">Tres cosas que hacemos juntos</h3>
+        <p>Así pasa un experto de "nadie lo conoce" a "todos lo recomiendan".</p>
+      </div>
+      <div class="mstep">
+        <div><b>Te <em>ven</em></b><p>Ganchos que detienen el dedo en los primeros 3 segundos.</p></div>
+        <div><b>Te <em>entienden</em></b><p>Guiones que explican tu tema simple, sin palabras raras.</p></div>
+        <div><b>Te <em>escriben</em></b><p>Cámara natural y un llamado claro para que te contacten.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band serv" id="servicios">
   <div class="wrap">
-    <div class="shead">
-      <h2>Cómo te ayudo</h2>
-      <p class="lead">Trabajo contigo, no por ti: tú pones tu conocimiento y tu cara; yo pongo los guiones, la dirección y el sistema.</p>
+    <div class="head rv">
+      <span class="kick">Servicios</span>
+      <h2>Trabajo contigo, no por ti</h2>
+      <p class="lead">Tú pones tu conocimiento y tu cara. Yo pongo los guiones, la dirección y el sistema.</p>
     </div>
     <div class="cards">
-      <div class="card">
-        <span class="tag">Para empezar</span>
+      <div class="card rv">
+        <span class="n">Para empezar</span>
         <h3>Revisión de tu perfil</h3>
-        <p>Miramos tus redes y te digo qué está frenando que te escriban. Escríbeme la palabra MARCA y empezamos.</p>
+        <p>Miramos tus redes y te digo, sin rodeos, qué está frenando que te escriban.</p>
+        <ul><li>Diagnóstico de tu perfil</li><li>Qué cambiar primero</li><li>Ideas para tus próximos videos</li></ul>
+        <a class="go2" href="#agendar">Agendar revisión →</a>
       </div>
-      <div class="card">
-        <span class="tag">Taller</span>
+      <div class="card rv">
+        <span class="n">Taller</span>
         <h3>Taller de cámara</h3>
-        <p>Aprende a hablar a cámara sin trabarte y a explicar tu tema para que lo entienda alguien que no sabe nada.</p>
+        <p>Aprende a hablar a cámara sin trabarte y a explicar tu tema para cualquiera.</p>
         <ul><li>Cómo abrir un video para que no lo pasen</li><li>Postura, voz y mirada</li><li>Práctica con tu propio tema</li></ul>
+        <a class="go2" href="#agendar">Preguntar por el taller →</a>
       </div>
-      <div class="card main">
-        <span class="tag">Acompañamiento mensual</span>
+      <div class="card dark rv">
+        <span class="tag">Más completo</span>
         <h3>Plan de marca personal</h3>
         <p>Construimos tu marca mes a mes con un sistema claro.</p>
         <ul><li>Guiones escritos para ti</li><li>Grabación dirigida</li><li>Edición de tus videos</li><li>Te enseño a hablar a cámara</li></ul>
+        <a class="go2" href="#agendar">Hablemos de tu plan →</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="caso">
+  <div class="wrap caso">
+    <div class="rv">
+      <span class="kick">Caso real</span>
+      <h2 style="margin-top:18px">De un nombre más a una marca que recuerdan</h2>
+      <p class="lead" style="margin-top:20px">El Dr. Jesús Nieves es médico y atleta. Su nombre era como el de muchos médicos. Le construimos una marca con nombre propio, y hoy la gente lo llama "doc.enforma".</p>
+      <div class="stats">
+        <div class="stat"><b>+400</b><span>seguidores en la primera semana del lanzamiento</span></div>
+        <div class="stat"><b>ARFIT</b><span>lo patrocina con su suplementación gracias a su marca</span></div>
+      </div>
+      <p class="quote">Hoy lo llaman por su marca y a veces hasta olvidan decir "Jesús".</p>
+    </div>
+    <div class="rename rv" aria-label="Cambio de nombre">
+      <span class="old">Jesús Nieves</span>
+      <span class="arr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+      <span class="new">@doc<span>.</span>enforma</span>
+      <small>Médico y atleta · Marca construida con Smit Coronado</small>
     </div>
   </div>
 </section>
@@ -239,27 +349,30 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section class="band book" id="agendar">
   <div class="wrap">
     <div class="bookhead">
-      <div>
-        <h2>Agenda una reunión conmigo</h2>
-        <p>Elige el día y la hora que te sirvan. La cita queda en mi calendario al momento y te llega la invitación a tu correo.</p>
-      </div>
-      <div class="meta"><span id="mDur">30 min</span><span>Videollamada</span><span id="mZona">Hora de Colombia</span></div>
+      <span class="kick">Agenda</span>
+      <h2>Agenda tu reunión conmigo</h2>
+      <p>Elige el día y la hora. La cita queda en mi calendario al instante y te llega la invitación a tu correo.</p>
     </div>
-    <div class="trust" style="margin:-8px 0 22px"><span>Sin costo</span><span>Te llega la invitación a tu correo</span><span>Recordatorio antes de la reunión</span><span>La mueves por WhatsApp si lo necesitas</span></div>
+    <div class="trust">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>Sin costo</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span id="mDur">30 min</span>&nbsp;por videollamada</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>Invitación a tu correo</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span id="mZona">Hora de Colombia</span></span>
+    </div>
 
     <div class="sheet" id="hoja">
       <div class="col">
-        <div class="lab">1. Elige el día</div>
+        <div class="lab"><i>1</i>Elige el día</div>
         <div class="mhead"><strong id="mes"></strong><div class="nav"><button type="button" id="prev" aria-label="Mes anterior">‹</button><button type="button" id="next" aria-label="Mes siguiente">›</button></div></div>
         <div class="grid" id="cal"></div>
       </div>
       <div class="col">
-        <div class="lab">2. Elige la hora</div>
+        <div class="lab"><i>2</i>Elige la hora</div>
         <div class="day" id="diaSel">Ningún día elegido</div>
         <div class="slots" id="horas"><p class="empty">Toca un día en azul para ver las horas libres.</p></div>
       </div>
       <div class="col f">
-        <div class="lab">3. Tus datos</div>
+        <div class="lab"><i>3</i>Tus datos</div>
         <form id="form" novalidate>
           <div class="pick" id="resumen">Aún no eliges día y hora.</div>
           <label for="fNom">Nombre y apellido<input id="fNom" autocomplete="name" required></label>
@@ -274,6 +387,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     </div>
 
     <div class="sheet done" id="listo" aria-live="polite">
+      <span class="ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span>
       <p class="big" id="lTit">¡Tu reunión quedó agendada!</p>
       <p id="lTxt"></p>
       <div class="acts">
@@ -281,46 +395,33 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
         <a class="gc" id="lGc" href="#" target="_blank" rel="noopener">Añadir a Google Calendar</a>
         <button class="ghost" id="lOtra" type="button">Agendar otra reunión</button>
       </div>
-      <p class="empty" id="lAlt"></p>
     </div>
-    <p class="note">Si no puedes asistir, avísame por WhatsApp y la movemos.</p>
+    <p class="note">¿No puedes asistir? Avísame por WhatsApp y la movemos.</p>
   </div>
 </section>
 
-<section class="band" id="caso">
-  <div class="wrap caso">
-    <div>
-      <h2>Caso real: de un nombre más a una marca que recuerdan</h2>
-      <p class="lead" style="margin-top:16px">El Dr. Jesús Nieves es médico y atleta. Su nombre era como el de muchos médicos. Le construimos una marca con nombre propio: hoy la gente lo llama "doc.enforma" y a veces hasta olvida decir Jesús.</p>
-      <div class="facts">
-        <div><b>+400 seguidores</b><span>en la primera semana del lanzamiento</span></div>
-        <div><b>Patrocinio de ARFIT</b><span>le dan la suplementación gracias a su marca</span></div>
-      </div>
-    </div>
-    <div class="rename" aria-label="Cambio de nombre">
-      <span class="old">Jesús Nieves</span>
-      <span class="arrow">↓</span>
-      <span class="new">@doc.enforma</span>
-      <span style="color:var(--mute)">Médico y atleta</span>
-    </div>
-  </div>
-</section>
-
-<section class="band" style="padding-top:0">
+<section class="band">
   <div class="wrap how">
-    <h2>Cómo es la reunión</h2>
+    <div class="rv">
+      <span class="kick">La reunión</span>
+      <h2 style="margin-top:18px">30 minutos que te aclaran el camino</h2>
+    </div>
     <div class="steps">
-      <div><b>1</b><h3>Me cuentas dónde estás</h3><p>Tu profesión, qué publicas hoy y qué te gustaría lograr con tu marca.</p></div>
-      <div><b>2</b><h3>Revisamos tus redes</h3><p>Miramos juntos tu perfil y vemos qué te está frenando, en palabras simples.</p></div>
-      <div><b>3</b><h3>Sales con un plan</h3><p>Te llevas los primeros pasos claros, trabajemos juntos o no.</p></div>
+      <div class="rv"><b>1</b><h3>Me cuentas dónde estás</h3><p>Tu profesión, qué publicas hoy y qué te gustaría lograr.</p></div>
+      <div class="rv"><b>2</b><h3>Revisamos tus redes</h3><p>Miramos juntos tu perfil y vemos qué te frena, en palabras simples.</p></div>
+      <div class="rv"><b>3</b><h3>Sales con un plan</h3><p>Te llevas los primeros pasos claros, trabajemos juntos o no.</p></div>
     </div>
   </div>
 </section>
 
 <section class="band faq" id="preguntas">
   <div class="wrap faqgrid">
-    <h2>Preguntas frecuentes</h2>
-    <div>
+    <div class="rv">
+      <span class="kick">Preguntas</span>
+      <h2 style="margin-top:18px">Lo que más me preguntan</h2>
+      <p class="lead">¿Tienes otra duda? Escríbeme por WhatsApp y te respondo yo.</p>
+    </div>
+    <div class="qs">
       <details><summary>¿Cuánto cuesta la reunión?</summary><p>Esta primera reunión no tiene costo. Es para conocernos y ver si te puedo ayudar.</p></details>
       <details><summary>¿Tengo que saber grabar o hablar a cámara?</summary><p>No. Te enseño a hablar a cámara desde cero y te dirijo mientras grabas.</p></details>
       <details><summary>¿Necesito equipo caro?</summary><p>No. Con tu celular basta para empezar. Si quieres mejorar, te digo qué comprar y qué no.</p></details>
@@ -331,14 +432,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   </div>
 </section>
 
-<section class="band contact" id="contacto">
-  <div class="wrap">
-    <div>
-      <h2>Hablemos de tu marca</h2>
-      <p>Agenda una reunión o escríbeme directo. Te respondo yo, no un asistente.</p>
-      <nav class="soc" id="redes2" aria-label="Redes sociales"></nav>
+<section class="band closing" id="contacto">
+  <div class="wrap rv">
+    <h2>Hablemos de tu marca</h2>
+    <p>Agenda una reunión o escríbeme directo. Te respondo yo, no un asistente.</p>
+    <div class="btns">
+      <a class="cta" href="#agendar">Agendar reunión</a>
+      <a class="cta line wa-link" href="#" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
     </div>
-    <div class="btns"><a class="cta" href="#agendar">Agendar reunión</a><a class="cta alt" id="footWa" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+    <nav class="soc redes" aria-label="Redes sociales"></nav>
   </div>
 </section>
 
@@ -346,25 +448,25 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 <script>
 {
+document.documentElement.classList.add("js");
 /* ====== EDITA AQUÍ TUS DATOS ====== */
 const CONFIG = {
-  // Enlace del conector de Google Calendar (Apps Script). Vacío = la cita se confirma solo por WhatsApp.
   api: "https://script.google.com/macros/s/AKfycby7b34q9B_ddegovxh9o2lOVe47D3RO0qa5QuXK3UFpjUIU4btf8k0ssMW7CXEWk2YX/exec",
   whatsapp: "573337668382",
-  whatsappTexto: "+57 333 766 8382",
-  duracion: 30,                       // minutos por reunión
+  duracion: 30,
   zona: "Hora de Colombia",
   utc: -5,
-  dias: [1,2,3,4,5],                  // 0=domingo … 6=sábado
+  dias: [1,2,3,4,5],
   bloques: [["09:00","12:00"],["15:00","18:00"]],
   anticipacionHoras: 3,
   mesesAdelante: 2,
-  ocupadas: [],                       // horas tomadas a mano, ej.: "2026-12-10 09:30"
+  ocupadas: [],
+  profesiones: ["Médicos","Abogados","Odontólogos","Psicólogos","Nutricionistas","Coaches","Entrenadores","Arquitectos","Contadores","Consultores"],
   redes: [
-    {red:"instagram", usuario:"@smitcoronado.brand", url:"https://www.instagram.com/smitcoronado.brand/"},
-    {red:"tiktok",    usuario:"@smit.coronado",      url:"https://www.tiktok.com/@smit.coronado"},
-    {red:"youtube",   usuario:"@Smitcoronadobrand",  url:"https://www.youtube.com/@Smitcoronadobrand"},
-    {red:"whatsapp",  usuario:"+57 333 766 8382",    url:"https://wa.me/573337668382?text=" + encodeURIComponent("Hola Smit, vengo de tu página web.")}
+    {red:"whatsapp",  nombre:"WhatsApp",  url:"https://wa.me/573337668382?text=" + encodeURIComponent("Hola Smit, vengo de tu página web.")},
+    {red:"instagram", nombre:"Instagram", url:"https://www.instagram.com/smitcoronado.brand/"},
+    {red:"tiktok",    nombre:"TikTok",    url:"https://www.tiktok.com/@smit.coronado"},
+    {red:"youtube",   nombre:"YouTube",   url:"https://www.youtube.com/@Smitcoronadobrand"}
   ]
 };
 /* ================================== */
@@ -378,14 +480,26 @@ const ICON = {
   whatsapp:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>'
 };
 const redesHTML = CONFIG.redes.filter(r => /^https:\/\//.test(r.url)).map(r =>
-  `<a href="${esc(r.url)}" target="_blank" rel="noopener">${ICON[r.red]||""}<span>${esc(r.usuario)}</span></a>`).join("");
-$("redes").innerHTML = redesHTML;
-$("redes2").innerHTML = redesHTML;
+  `<a href="${esc(r.url)}" target="_blank" rel="noopener" aria-label="${esc(r.nombre)}">${ICON[r.red]||""}<span>${esc(r.nombre)}</span></a>`).join("");
+document.querySelectorAll(".redes").forEach(n => n.innerHTML = redesHTML);
 const waBase = `https://wa.me/${CONFIG.whatsapp}?text=` + encodeURIComponent("Hola Smit, vengo de tu página web.");
-$("heroWa").href = waBase; $("footWa").href = waBase;
+document.querySelectorAll(".wa-link").forEach(a => a.href = waBase);
+const pro = CONFIG.profesiones.map(p => `<span>${esc(p)}</span>`).join("");
+document.querySelector(".track").innerHTML = pro + pro;
 $("anio").textContent = new Date().getFullYear();
 $("mDur").textContent = CONFIG.duracion + " min";
 $("mZona").textContent = CONFIG.zona;
+
+const bar = $("bar");
+const marcarBarra = () => bar.classList.toggle("solid", scrollY > 40);
+addEventListener("scroll", marcarBarra, {passive:true}); marcarBarra();
+
+const rvs = document.querySelectorAll(".rv");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"});
+  rvs.forEach(el => io.observe(el));
+  setTimeout(() => rvs.forEach(el => el.classList.add("in")), 4000);
+} else rvs.forEach(el => el.classList.add("in"));
 
 const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
@@ -396,7 +510,6 @@ const hhmm = m => `${pad(Math.floor(m/60))}:${pad(m%60)}`;
 const key = (y,mo,d) => `${y}-${pad(mo+1)}-${pad(d)}`;
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
-/* "ahora" en la hora del dueño de la agenda */
 const ahoraZona = () => new Date(Date.now() + CONFIG.utc*3600e3);
 const nowZ = ahoraZona();
 const hoyY = nowZ.getUTCFullYear(), hoyM = nowZ.getUTCMonth(), hoyD = nowZ.getUTCDate();
@@ -418,10 +531,9 @@ function diaOk(y,mo,d){
   if (!CONFIG.dias.includes(new Date(Date.UTC(y,mo,d)).getUTCDay())) return false;
   return slotsDe(y,mo,d).some(s => s.libre);
 }
-
 function pintarCal(){
   $("mes").textContent = `${cap(MESES[vm])} ${vy}`;
-  const offset = (new Date(Date.UTC(vy,vm,1)).getUTCDay() + 6) % 7;   // semana empieza en lunes
+  const offset = (new Date(Date.UTC(vy,vm,1)).getUTCDay() + 6) % 7;
   const total = new Date(Date.UTC(vy,vm+1,0)).getUTCDate();
   let h = ["L","M","M","J","V","S","D"].map(x => `<div class="dw">${x}</div>`).join("");
   h += "<div></div>".repeat(offset);
@@ -434,7 +546,6 @@ function pintarCal(){
   $("prev").disabled = (vy===hoyY && vm===hoyM);
   $("next").disabled = Date.UTC(vy,vm+1,1) >= Date.UTC(hoyY, hoyM + CONFIG.mesesAdelante, 1);
 }
-
 function pintarHoras(){
   if (!selDia){ $("diaSel").textContent = "Ningún día elegido"; $("horas").innerHTML = '<p class="empty">Toca un día en azul para ver las horas libres.</p>'; return; }
   const [y,mo,d] = selDia.split("-").map(Number);
@@ -442,7 +553,6 @@ function pintarHoras(){
   $("horas").innerHTML = slotsDe(y,mo-1,d).map(s =>
     `<button type="button" data-m="${s.m}" class="${selMin===s.m?"sel":""}" ${s.libre?"":"disabled"}>${fmtH(s.m)}</button>`).join("");
 }
-
 function resumenTxt(){
   if (!selDia || selMin===null) return null;
   const [y,mo,d] = selDia.split("-").map(Number);
@@ -470,12 +580,11 @@ $("cal").addEventListener("click", e => {
 $("horas").addEventListener("click", e => {
   const b = e.target.closest("button[data-m]"); if (!b || b.disabled) return;
   selMin = Number(b.dataset.m); pintarHoras(); pintarResumen();
-  if (innerWidth < 1000) $("resumen").scrollIntoView({behavior:"smooth",block:"center"});
+  if (innerWidth < 1020) $("resumen").scrollIntoView({behavior:"smooth",block:"center"});
 });
 $("prev").addEventListener("click", () => { vm--; if (vm<0){vm=11;vy--;} pintarCal(); });
 $("next").addEventListener("click", () => { vm++; if (vm>11){vm=0;vy++;} pintarCal(); });
 
-/* Horas ocupadas desde tu Google Calendar */
 async function cargarOcupadas(){
   if (!CONFIG.api) return;
   try {
@@ -491,9 +600,8 @@ async function cargarOcupadas(){
     }
   } catch (e) { /* sin conexión: se muestran las horas de siempre */ }
 }
-
 async function guardarEnCalendario(datos){
-  if (!CONFIG.api) return {ok:false, sinApi:true};
+  if (!CONFIG.api) return {ok:false};
   try {
     const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 20000);
     const r = await fetch(CONFIG.api, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(datos), signal: ctl.signal});
@@ -546,7 +654,6 @@ $("form").addEventListener("submit", async e => {
     $("lWa").textContent = "Confirmar por WhatsApp";
     $("lGc").style.display = "";
   }
-  $("lAlt").innerHTML = `Mi WhatsApp: <a href="https://wa.me/${esc(CONFIG.whatsapp)}" target="_blank" rel="noopener">${esc(CONFIG.whatsappTexto)}</a>`;
   $("hoja").style.display = "none";
   $("listo").classList.add("on");
   $("listo").scrollIntoView({behavior:"smooth",block:"center"});
