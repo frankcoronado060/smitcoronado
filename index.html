@@ -250,6 +250,17 @@ button{font:inherit;cursor:pointer}
 .day::first-letter{text-transform:uppercase}
 form{display:grid;gap:12px}
 label{display:grid;gap:6px;font-size:14px;font-weight:500}
+.opt{color:var(--mute);font-weight:400}
+.serv{border:0;margin:0;padding:0;display:grid;gap:8px}
+.serv legend{font-size:14px;font-weight:500;padding:0;margin-bottom:6px}
+.serv label{display:block;cursor:pointer;position:relative}
+.serv input{position:absolute;opacity:0;width:1px;height:1px}
+.serv span{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;font-weight:600;font-size:15px;transition:border-color .15s,background .15s}
+.serv span::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #c9cad1;transition:border .15s}
+.serv label:hover span{border-color:var(--co)}
+.serv input:checked+span{border-color:var(--co);background:#eef0ff;color:var(--co2)}
+.serv input:checked+span::before{border:5px solid var(--co)}
+.serv input:focus-visible+span{outline:3px solid var(--co);outline-offset:2px}
 input,textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;transition:border-color .15s,box-shadow .15s}
 input:focus,textarea:focus{outline:0;border-color:var(--co);box-shadow:0 0 0 4px rgba(51,72,255,.15)}
 textarea{min-height:80px;resize:vertical}
@@ -495,21 +506,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
         <h3>Revisión de tu perfil</h3>
         <p>Miramos tus redes y te digo, sin rodeos, qué está frenando que te escriban.</p>
         <ul><li>Diagnóstico de tu perfil</li><li>Qué cambiar primero</li><li>Ideas para tus próximos videos</li></ul>
-        <a class="go2" href="#agendar">Agendar revisión →</a>
+        <a class="go2" href="#agendar" data-servicio="Revisión de tu perfil">Agendar revisión →</a>
       </div>
       <div class="card rv">
         <span class="n">Taller</span>
         <h3>Taller de cámara</h3>
         <p>Para que hables a cámara sin trabarte y expliques tu tema para cualquiera.</p>
         <ul><li>Cómo abrir un video para que no lo pasen</li><li>Postura, voz y mirada</li><li>Práctica con tu propio tema</li></ul>
-        <a class="go2" href="#agendar">Preguntar por el taller →</a>
+        <a class="go2" href="#agendar" data-servicio="Taller de cámara">Preguntar por el taller →</a>
       </div>
       <div class="card feat rv">
         <span class="tag">Más completo</span>
         <h3>Plan de marca personal</h3>
         <p>Construyo tu marca mes a mes. Tú no tocas ni la cámara ni el editor.</p>
         <ul><li>Guiones escritos para ti</li><li>Grabación dirigida por mí</li><li>Edición profesional de tus videos</li><li>Estrategia y nombre de marca</li></ul>
-        <a class="go2" href="#agendar">Hablemos de tu plan →</a>
+        <a class="go2" href="#agendar" data-servicio="Plan de marca personal">Hablemos de tu plan →</a>
       </div>
     </div>
   </div>
@@ -548,7 +559,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
           <label for="fTel">WhatsApp<input id="fTel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+57 300 000 0000" required></label>
           <label for="fMail">Correo (aquí te llega el enlace de Meet)<input id="fMail" type="email" autocomplete="email" required></label>
           <label for="fProf">¿A qué te dedicas?<input id="fProf" placeholder="Ej.: nutricionista, abogada, coach"></label>
-          <label for="fTema">¿De qué quieres hablar?<textarea id="fTema" placeholder="Cuéntame en una o dos líneas"></textarea></label>
+          <fieldset class="serv" id="fServ">
+            <legend>¿De qué quieres hablar?</legend>
+            <label><input type="radio" name="servicio" value="Plan de marca personal"><span>Plan de marca personal</span></label>
+            <label><input type="radio" name="servicio" value="Taller de cámara"><span>Taller de cámara</span></label>
+            <label><input type="radio" name="servicio" value="Revisión de tu perfil"><span>Revisión de tu perfil</span></label>
+          </fieldset>
+          <label for="fTema"><span>¿Algo más que quieras contarme? <span class="opt">(opcional)</span></span><textarea id="fTema" placeholder="Cuéntame en una o dos líneas"></textarea></label>
           <p class="err" id="err" aria-live="polite"></p>
           <button class="go" id="enviar" type="submit" disabled>Reservar reunión</button>
           <p class="meetnote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg>La reunión se crea en Google Meet automáticamente.</p>
@@ -841,7 +858,10 @@ $("form").addEventListener("submit", async e => {
   e.preventDefault();
   if (enviando) return;
   const nom = $("fNom").value.trim(), tel = $("fTel").value.trim(), mail = $("fMail").value.trim();
-  const prof = $("fProf").value.trim(), tema = $("fTema").value.trim();
+  const prof = $("fProf").value.trim(), nota = $("fTema").value.trim();
+  const servSel = document.querySelector('input[name="servicio"]:checked');
+  if (!servSel) { $("err").textContent = "Escoge de qué quieres hablar."; $("fServ").scrollIntoView({behavior:"smooth",block:"center"}); return; }
+  const tema = servSel.value + (nota ? " — " + nota : "");
   if (!resumenTxt()) { $("err").textContent = "Elige un día y una hora."; return; }
   if (!nom || !tel || !mail) { $("err").textContent = "Escribe tu nombre, WhatsApp y correo."; return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { $("err").textContent = "Revisa tu correo."; return; }
@@ -888,6 +908,9 @@ $("form").addEventListener("submit", async e => {
   $("listo").classList.add("on");
   $("listo").scrollIntoView({behavior:"smooth",block:"center"});
 });
+document.querySelectorAll("[data-servicio]").forEach(a => a.addEventListener("click", () => {
+  const r = document.querySelector(`input[name="servicio"][value="${a.dataset.servicio}"]`); if (r) r.checked = true;
+}));
 $("lOtra").addEventListener("click", () => {
   $("listo").classList.remove("on"); $("hoja").style.display = "";
   selMin = null; repintar();
