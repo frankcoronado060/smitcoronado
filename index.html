@@ -87,7 +87,7 @@ button{font:inherit;cursor:pointer}
 .pcard{position:absolute;z-index:2;left:-14%;bottom:7%;width:min(300px,82%);background:rgba(20,20,28,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:16px 18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
 .pcard .t{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(255,255,255,.6);letter-spacing:.02em}
 .pcard .t span:last-child{color:var(--ok);font-weight:600}
-.pcard b{display:block;font-family:var(--disp);font-weight:600;font-size:30px;letter-spacing:-.04em;line-height:1.1;margin-top:6px}
+.pcard b{display:block;font-family:var(--disp);font-weight:600;font-size:24px;letter-spacing:-.04em;line-height:1.1;margin-top:6px}
 .pcard small{display:block;font-size:12.5px;color:rgba(255,255,255,.65)}
 .pcard svg{display:block;width:100%;height:44px;margin-top:10px}
 .ptag{position:absolute;z-index:2;right:-6%;top:8%;background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px 9px 12px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;box-shadow:0 20px 40px -16px rgba(0,0,0,.6);white-space:nowrap}
@@ -134,7 +134,7 @@ button{font:inherit;cursor:pointer}
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
 .tile{background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(22px,2.4vw,32px);position:relative;overflow:hidden}
 .tile.dk{background:var(--ink);border-color:var(--ink);color:#fff}
-.tile .lbl{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.02em}
+.tile .lbl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;align-items:center;font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.02em}
 .tile.dk .lbl{color:rgba(255,255,255,.55)}
 .pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#eaf9f1;color:#0f8a4b;white-space:nowrap}
 .tile.dk .pill{background:rgba(32,193,111,.16);color:#4be08f}
@@ -145,6 +145,13 @@ button{font:inherit;cursor:pointer}
 .t-peak{grid-column:span 4;display:flex;flex-direction:column}
 .t-views{grid-column:span 12}
 .t-k{grid-column:span 3}
+.t-tot{grid-column:span 6}
+.nets{display:grid;gap:12px;margin-top:22px}
+.nets div{display:grid;grid-template-columns:78px minmax(0,1fr) 72px;gap:12px;align-items:center;font-size:14px;color:var(--mute)}
+.nets u{display:block;height:12px;border-radius:9px;background:linear-gradient(90deg,var(--co),var(--coS));width:var(--w);text-decoration:none;transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .2s}
+.nets div:first-child u{background:var(--co)}
+.in .nets u{transform:scaleX(1)}
+.nets b{text-align:right;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 .t-name{grid-column:span 7}
 .t-spon{grid-column:span 5;display:flex;flex-direction:column;justify-content:space-between}
 .chart{position:relative;margin-top:22px}
@@ -285,9 +292,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.bars i,.meter i{transform:none!important;transition:none}.draw path.ln{stroke-dashoffset:0;transition:none}.draw path.ar{opacity:1;transition:none}.live i{animation:none}}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.bars i,.meter i,.nets u{transform:none!important;transition:none}.draw path.ln{stroke-dashoffset:0;transition:none}.draw path.ar{opacity:1;transition:none}.live i{animation:none}}
 
-@media(max-width:1080px){.sheet{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.col.f{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.cards{grid-template-columns:minmax(0,1fr)}.t-fol,.t-peak,.t-name,.t-spon{grid-column:span 12}.t-k{grid-column:span 6}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:1080px){.sheet{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.col.f{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.cards{grid-template-columns:minmax(0,1fr)}.t-fol,.t-peak,.t-name,.t-spon,.t-tot{grid-column:span 12}.t-k{grid-column:span 6}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div:nth-child(3){border-left:0;padding-left:0}}
 @media(max-width:900px){.links{display:none}.hgrid,.how,.faqgrid,.head,.bookhead,.method .top{grid-template-columns:minmax(0,1fr)}.portrait{justify-self:start;width:min(100%,420px);margin-left:8%}.pcard{left:-8%}.steps,.funnel{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:56px minmax(0,1fr)}.row p{grid-column:2}}
 @media(max-width:600px){.sheet{grid-template-columns:minmax(0,1fr)}.col+.col{border-left:0;border-top:1px solid var(--line)}.slots{grid-template-columns:repeat(3,minmax(0,1fr));max-height:none}.slots button{font-size:14px}.brand span{display:none}.bar .cta{padding:0 16px}.btns .cta{width:100%;justify-content:space-between}.btns .cta.line{justify-content:center}.portrait{margin-left:0;width:100%}.pcard{left:12px;bottom:12px;width:calc(100% - 24px)}.ptag{right:12px;top:12px}.t-k{grid-column:span 12}.kpis div{padding:20px 12px 0 0}.kpis div+div{padding-left:12px}.bars{height:150px;gap:1px}.ann span{font-size:11.5px}}
 </style>
@@ -320,17 +327,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <div class="portrait">
         <img src="retrato.jpg" alt="Smit Coronado" width="800" height="1000">
         <span class="ptag"><i></i>Respondo yo, no un asistente</span>
-        <div class="pcard" aria-label="Seguidores de @doc.enforma en Instagram">
-          <div class="t"><span>@doc.enforma · Instagram</span><span>+14,8 %</span></div>
-          <b>2.623</b>
-          <small>seguidores · 20 sep → 7 dic</small>
+        <div class="pcard" aria-label="La comunidad de @doc.enforma creciendo en Instagram">
+          <div class="t"><span>@doc.enforma · Instagram</span><span>▲ Subiendo</span></div>
+          <b>Comunidad en crecimiento</b>
+          <small>seguidores · septiembre → diciembre</small>
           <svg id="spark" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"></svg>
         </div>
       </div>
     </div>
     <div class="kpis" aria-label="Resultados de @doc.enforma">
       <div><b data-n="31151">31.151</b><span>vistas en un solo día con un video</span></div>
-      <div><b data-n="195685">195.685</b><span>vistas en Instagram en 11 semanas</span></div>
+      <div><b data-n="370595">370.595</b><span>vistas en todas sus redes en 3 meses</span></div>
       <div><b data-n="183" data-p="+">+183</b><span>seguidores nuevos en 24 horas</span></div>
       <div><b data-n="62" data-p="+" data-s=" %">+62 %</b><span>más "me gusta" en TikTok</span></div>
     </div>
@@ -381,10 +388,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
     <div class="bento">
       <div class="tile t-fol rv">
-        <div class="lbl"><span>Seguidores en Instagram</span><span class="pill">+338 · +14,8 %</span></div>
-        <div class="big" data-n="2623">2.623</div>
-        <p class="sub">De 2.285 a 2.623 seguidores entre el 20 de septiembre y el 7 de diciembre.</p>
-        <div class="chart draw rv" id="cFol" role="img" aria-label="Línea de seguidores de Instagram de 2.285 a 2.623, con un salto de 183 seguidores el 24 de noviembre"></div>
+        <div class="lbl"><span>Seguidores en Instagram</span><span class="pill">▲ Crecimiento constante</span></div>
+        <div class="big">Siempre <em class="s" style="color:var(--co)">hacia arriba</em></div>
+        <p class="sub">Cada semana lo sigue más gente. Y con un solo video, su comunidad dio un salto.</p>
+        <div class="chart draw rv" id="cFol" role="img" aria-label="Línea de seguidores de Instagram que sube de forma constante de septiembre a diciembre, con un gran salto el 24 de noviembre"></div>
         <div class="axis"><span>20 sep</span><span>oct</span><span>nov</span><span>7 dic</span></div>
       </div>
 
@@ -400,11 +407,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       </div>
 
       <div class="tile t-views rv">
-        <div class="lbl"><span>Vistas por día en Instagram · 79 días</span><span class="pill">195.685 vistas</span></div>
+        <div class="lbl"><span>Vistas por día en Instagram</span><span class="pill">Pico de 31.151</span></div>
         <div class="bars" id="cViews" role="img" aria-label="Barras de vistas diarias: la mayoría entre 300 y 6.000; el 24 de noviembre llegó a 31.151"></div>
         <div class="axis"><span>20 sep</span><span>1 oct</span><span>1 nov</span><span>1 dic</span><span>7 dic</span></div>
       </div>
 
+      <div class="tile t-tot rv">
+        <div class="lbl"><span>Vistas totales en 3 meses</span><span class="pill">4 redes</span></div>
+        <div class="big" data-n="370595">370.595</div>
+        <p class="sub">vistas sumando todas sus redes, del 8 de septiembre al 7 de diciembre.</p>
+        <div class="nets">
+          <div><span>Instagram</span><u style="--w:100%"></u><b>239.776</b></div>
+          <div><span>YouTube</span><u style="--w:22.1%"></u><b>53.005</b></div>
+          <div><span>TikTok</span><u style="--w:21.7%"></u><b>52.127</b></div>
+          <div><span>Facebook</span><u style="--w:10.7%"></u><b>25.687</b></div>
+        </div>
+      </div>
       <div class="tile t-k rv">
         <div class="lbl"><span>Personas alcanzadas</span></div>
         <div class="big" data-n="78208">78.208</div>
@@ -416,16 +434,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
           <div>20 sep<u style="width:62%"></u><b>3.679</b></div>
           <div>7 dic<u style="width:100%"></u><b>5.966</b></div>
         </div>
-      </div>
-      <div class="tile t-k rv">
-        <div class="lbl"><span>Seguidores en TikTok</span><span class="pill">+93</span></div>
-        <div class="big" data-n="942">942</div>
-        <p class="sub">desde 849, creciendo en una segunda red.</p>
-      </div>
-      <div class="tile t-k rv">
-        <div class="lbl"><span>Lanzamiento</span></div>
-        <div class="big" data-n="400" data-p="+">+400</div>
-        <p class="sub">seguidores en la primera semana de la marca.</p>
       </div>
 
       <div class="tile t-name rv">
@@ -650,7 +658,7 @@ function linea(datos, w, h, pad){
     <defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3348ff" stop-opacity=".22"/><stop offset="1" stop-color="#3348ff" stop-opacity="0"/></linearGradient></defs>
     ${grid}<path class="ar" d="${d} L${W} ${H} L0 ${H} Z" fill="url(#gf)"/>
     <path class="ln" pathLength="1" d="${d}" fill="none" stroke="#3348ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>
-    <div class="ann" style="left:${pts[PICO][0]/W*100}%;top:${pts[PICO][1]/H*100}%"><i></i><span>24 nov · +183 en un día</span></div>`;
+    <div class="ann" style="left:${pts[PICO][0]/W*100}%;top:${pts[PICO][1]/H*100}%"><i></i><span>24 nov · video viral</span></div>`;
 }
 { // vistas por día
   const max = Math.max(...VISTAS);
