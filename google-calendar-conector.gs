@@ -11,7 +11,7 @@
 const DURACION = 30;                       // minutos
 const ZONA = 'America/Bogota';
 const DIAS = [1, 2, 3, 4, 5];              // lunes a viernes
-const BLOQUES = [['09:00', '12:00'], ['15:00', '18:00']];
+const BLOQUES = [['08:00', '20:00']];
 const ANTICIPACION_HORAS = 3;
 const RECORDATORIOS_MIN = [60, 10];        // te avisa 1 hora y 10 minutos antes
 
