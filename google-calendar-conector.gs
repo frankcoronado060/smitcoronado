@@ -10,7 +10,7 @@
 
 const DURACION = 30;                       // minutos
 const ZONA = 'America/Bogota';
-const DIAS = [1, 2, 3, 4, 5];              // lunes a viernes
+const DIAS = [0, 1, 2, 3, 4, 5, 6];        // todos los días (0 = domingo)
 const BLOQUES = [['08:00', '20:00']];
 const ANTICIPACION_HORAS = 3;
 const RECORDATORIOS_MIN = [60, 10];        // te avisa 1 hora y 10 minutos antes
